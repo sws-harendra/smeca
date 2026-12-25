@@ -3,8 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Director;
+use App\Models\Faq;
 use App\Models\HeroSlide;
 use App\Models\Product;
+use App\Models\SiteSetting;
+use App\Models\Testimonial;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
@@ -35,33 +39,20 @@ class HomeController extends Controller
             ]);
         }
 
-        $directors = [
-            [
-                'name' => 'Sanjit Kumar',
-                'role' => 'Director & Strategic Operations',
-                'bio' => 'Oversees corporate development, regional expansion across Bihar & Eastern India, and strategic enterprise growth.',
-                'initials' => 'SK',
-            ],
-            [
-                'name' => 'Sonu Kumar',
-                'role' => 'Director & Supply Chain / OEM',
-                'bio' => 'Leads third-party contract manufacturing, warehouse logistics, vendor partnerships, and large-scale distribution operations.',
-                'initials' => 'SK',
-            ],
-            [
-                'name' => 'Sarina Kumari',
-                'role' => 'Director & Product R&D',
-                'bio' => 'Champions traditional Ayurvedic formulations, herbal purity standards, ethical cosmetic safety, and quality assurance.',
-                'initials' => 'SK',
-            ],
-            [
-                'name' => 'Yogendra Das',
-                'role' => 'Director & Regulatory Governance',
-                'bio' => 'Guides regulatory compliances, ethical corporate governance, legal frameworks, and community stakeholder relations.',
-                'initials' => 'YD',
-            ],
-        ];
+        $directors = Director::query()->active()->get();
+        $testimonials = Testimonial::query()->active()->get();
+        $faqs = Faq::query()->active()->get();
+        $siteSettings = SiteSetting::allMap();
 
-        return view('pages.home', compact('categories', 'featuredProducts', 'allProducts', 'directors', 'heroSlides'));
+        return view('pages.home', compact(
+            'categories',
+            'featuredProducts',
+            'allProducts',
+            'directors',
+            'heroSlides',
+            'testimonials',
+            'faqs',
+            'siteSettings'
+        ));
     }
 }

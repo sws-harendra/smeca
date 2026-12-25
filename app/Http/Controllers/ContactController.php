@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreInquiryRequest;
+use App\Models\Director;
 use App\Models\Inquiry;
 use App\Models\Product;
+use App\Models\SiteSetting;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,11 +19,13 @@ class ContactController extends Controller
     public function index(Request $request): View
     {
         $products = Product::select('id', 'name', 'category_id')->orderBy('name')->get();
+        $directors = Director::query()->active()->get();
+        $siteSettings = SiteSetting::allMap();
 
         $selectedProduct = $request->query('product');
         $selectedType = $request->query('type', 'general');
 
-        return view('pages.contact', compact('products', 'selectedProduct', 'selectedType'));
+        return view('pages.contact', compact('products', 'directors', 'siteSettings', 'selectedProduct', 'selectedType'));
     }
 
     /**

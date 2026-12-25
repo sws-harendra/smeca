@@ -78,8 +78,8 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.206"/></svg>
                         </div>
                         <input id="email" name="email" type="email" autocomplete="email" required
-                               value="{{ old('email', 'admin@smeca.com') }}"
-                               placeholder="admin@smeca.com"
+                               value="{{ old('email') }}"
+                               placeholder="Enter your admin email"
                                class="w-full bg-[#f6f8f3] border border-stone-300 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#203a31] focus:bg-white focus:border-[#203a31] focus:ring-1 focus:ring-[#203a31] focus:outline-hidden transition">
                     </div>
                 </div>
@@ -113,33 +113,15 @@
 
                 <!-- Submit Button -->
                 <div>
-                    <button type="submit" class="shine-effect w-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold py-3 px-4 rounded-xl shadow-md transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                    <button type="submit" class="shine-effect w-full bg-[#203a31] hover:bg-[#142620] text-white text-xs sm:text-sm font-semibold py-3 px-4 rounded-xl shadow-md transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
                         <span>Sign In to Admin Portal</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </button>
                 </div>
             </form>
 
-            <!-- Pre-seeded credentials callout box -->
-            <div class="mt-6 pt-5 border-t border-stone-200">
-                <div class="bg-[#f6f8f3] border border-stone-200 rounded-xl p-3.5 text-xs text-[#203a31] space-y-1">
-                    <div class="flex items-center justify-between font-bold text-[11px] uppercase tracking-wider text-[#445437]">
-                        <span>Default Access Credentials</span>
-                        <span class="bg-[#c0caa7]/40 px-2 py-0.5 rounded text-[10px]">Database Seeded</span>
-                    </div>
-                    <div class="flex justify-between pt-1">
-                        <span class="text-slate-500">Email:</span>
-                        <code class="font-mono font-bold text-[#203a31]">admin@smeca.com</code>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">Password:</span>
-                        <code class="font-mono font-bold text-[#203a31]">admin@123</code>
-                    </div>
-                </div>
-            </div>
-
             <!-- Back to website -->
-            <div class="mt-4 text-center">
+            <div class="mt-6 pt-5 border-t border-stone-200 text-center">
                 <a href="{{ route('home') }}" class="text-xs font-semibold text-slate-500 hover:text-[#203a31] transition">
                     &larr; Return to SMECA Public Website
                 </a>

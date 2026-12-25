@@ -293,11 +293,13 @@
                         </div>
                     </a>
                     <p class="text-xs sm:text-sm text-[#c0caa7]/80 leading-relaxed max-w-md">
-                        SMECA Industry Private Limited manufactures premium organic cosmetics, skincare treatments, and authentic Ayurvedic wellness formulations in Bihar (Aurangabad & Gaya).
+                        {{ $siteSettings['company_description'] ?? 'SMECA Industry Private Limited manufactures premium organic cosmetics, skincare treatments, and authentic Ayurvedic wellness formulations in Bihar (Aurangabad & Gaya).' }}
                     </p>
                     <div class="pt-1 text-xs text-[#c0caa7]/90 space-y-1">
-                        <p><strong class="text-white">Operating Region:</strong> Bihar, India – Aurangabad & Gaya Districts</p>
-                        <p><strong class="text-white">Directors:</strong> Sanjit Kumar, Sonu Kumar, Sarina Kumari, Yogendra Das</p>
+                        <p><strong class="text-white">Operating Region:</strong> {{ $siteSettings['operating_region'] ?? 'Bihar, India – Aurangabad & Gaya Districts' }}</p>
+                        @if($footerDirectors->isNotEmpty())
+                            <p><strong class="text-white">Directors:</strong> {{ $footerDirectors->pluck('name')->implode(', ') }}</p>
+                        @endif
                     </div>
                 </div>
 
@@ -342,7 +344,7 @@
 
             <!-- Bottom Copyright -->
             <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#c0caa7]/60">
-                <p>© 2026 SMECA Industry Private Limited. All Rights Reserved.</p>
+                <p>{{ $siteSettings['footer_copyright'] ?? '© 2026 SMECA Industry Private Limited. All Rights Reserved.' }}</p>
                 <div class="flex items-center gap-4 text-[11px]">
                     <span>✓ 100% Organic & Ayurvedic</span>
                     <span>✓ cGMP Cleanroom Quality</span>

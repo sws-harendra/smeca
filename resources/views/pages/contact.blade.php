@@ -67,22 +67,20 @@
                         District Operating Hubs
                     </h3>
 
-                    <!-- Aurangabad Office Placeholders -->
+                    <!-- Aurangabad Office -->
                     <div class="space-y-1.5 text-xs border-l-2 border-emerald-700 pl-4">
                         <div class="font-bold text-slate-800 text-sm">Aurangabad Central Hub</div>
                         <p class="text-slate-600">
-                            SMECA Industry Complex, GT Road Corridor,<br>
-                            Aurangabad District, Bihar – 824101, India
+                            {{ $siteSettings['aurangabad_address'] ?? 'SMECA Industry Complex, GT Road Corridor, Aurangabad District, Bihar – 824101, India' }}
                         </p>
                         <p class="text-emerald-800 font-medium">Focus: Manufacturing Facilities & OEM Operations</p>
                     </div>
 
-                    <!-- Gaya Office Placeholders -->
+                    <!-- Gaya Office -->
                     <div class="space-y-1.5 text-xs border-l-2 border-amber-600 pl-4">
                         <div class="font-bold text-slate-800 text-sm">Gaya Botanical & Logistics Node</div>
                         <p class="text-slate-600">
-                            Station Road Commercial Zone / Bodhgaya Link,<br>
-                            Gaya District, Bihar – 823001, India
+                            {{ $siteSettings['gaya_address'] ?? 'Station Road Commercial Zone / Bodhgaya Link, Gaya District, Bihar – 823001, India' }}
                         </p>
                         <p class="text-amber-800 font-medium">Focus: Herb Sourcing, Distribution & Sales Training</p>
                     </div>
@@ -93,19 +91,19 @@
                             <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                             </span>
-                            <span class="text-slate-700 font-medium">+91 94700 00000 / +91 98765 43210</span>
+                            <span class="text-slate-700 font-medium">{{ $siteSettings['contact_phone'] ?? '+91 94700 00000 / +91 98765 43210' }}</span>
                         </div>
                         <div class="flex items-center gap-3">
                             <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                             </span>
-                            <span class="text-slate-700 font-medium">contact@smecaindustry.com / oem@smecaindustry.com</span>
+                            <span class="text-slate-700 font-medium">{{ $siteSettings['contact_email'] ?? 'contact@smecaindustry.com / oem@smecaindustry.com' }}</span>
                         </div>
                         <div class="flex items-center gap-3">
                             <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             </span>
-                            <span class="text-slate-700 font-medium">Monday – Saturday: 9:30 AM to 6:30 PM IST</span>
+                            <span class="text-slate-700 font-medium">{{ $siteSettings['contact_hours'] ?? 'Monday – Saturday: 9:30 AM to 6:30 PM IST' }}</span>
                         </div>
                     </div>
 
@@ -116,10 +114,9 @@
                     <h4 class="text-xs font-bold uppercase tracking-wider text-[#384e42] font-serif-display">Directors on Record</h4>
                     <p class="text-xs text-slate-600">Corporate inquiries can also be routed directly to the executive directors:</p>
                     <div class="grid grid-cols-2 gap-2 text-xs text-[#203a31] font-semibold pt-1">
-                        <div>• Sanjit Kumar</div>
-                        <div>• Sonu Kumar</div>
-                        <div>• Sarina Kumari</div>
-                        <div>• Yogendra Das</div>
+                        @foreach($directors as $director)
+                            <div>• {{ $director->name }}</div>
+                        @endforeach
                     </div>
                 </div>
 

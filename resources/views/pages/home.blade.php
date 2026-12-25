@@ -17,27 +17,28 @@
                 
                 <!-- Main Heading -->
                 <h1 class="text-3xl sm:text-5xl lg:text-[46px] xl:text-[54px] font-serif-display font-medium text-[#203a31] tracking-[-0.02em] leading-[1.12]">
-                    SMECA Box for <br>
-                    Beautiful Skin
+                    {!! nl2br(e($siteSettings['hero_title'] ?? "SMECA Box for\nBeautiful Skin")) !!}
                 </h1>
 
                 <!-- Subtitle Description -->
                 <p class="text-sm sm:text-base text-[#384e42] font-normal leading-relaxed max-w-sm">
-                    A set of organic cosmetics and Ayurvedic formulations for everyday skin treatment.
+                    {{ $siteSettings['hero_subtitle'] ?? 'A set of organic cosmetics and Ayurvedic formulations for everyday skin treatment.' }}
                 </p>
 
                 <!-- Pricing Line -->
                 <p class="text-sm sm:text-base text-[#384e42] font-medium pt-1">
-                    Buy a perfect skincare box for only 
-                    <span class="font-bold text-xl sm:text-2xl text-[#203a31] ml-1">₹1,499.00</span>
-                    <span class="text-xs text-[#384e42]/80 block sm:inline sm:ml-2 font-normal">(Wholesale & OEM Available)</span>
+                    {{ $siteSettings['hero_price_label'] ?? 'Buy a perfect skincare box for only' }}
+                    <span class="font-bold text-xl sm:text-2xl text-[#203a31] ml-1">{{ $siteSettings['hero_price_value'] ?? '₹1,499.00' }}</span>
+                    @if(!empty($siteSettings['hero_price_note'] ?? '(Wholesale & OEM Available)'))
+                        <span class="text-xs text-[#384e42]/80 block sm:inline sm:ml-2 font-normal">{{ $siteSettings['hero_price_note'] ?? '(Wholesale & OEM Available)' }}</span>
+                    @endif
                 </p>
 
                 <!-- Action Button -->
                 <div class="pt-2">
                     <button onclick="openEnquiryModal('SMECA Curated Skincare Box', null, 'product')" 
                             class="shine-effect bg-[#203a31] hover:bg-[#142620] text-white text-xs sm:text-sm font-medium px-8 py-3.5 rounded-xs tracking-wide shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer">
-                        Order SMECA Box Now &rarr;
+                        {{ $siteSettings['hero_cta_text'] ?? 'Order SMECA Box Now' }} &rarr;
                     </button>
                 </div>
 
@@ -61,7 +62,7 @@
                     </a>
 
                     <span class="ml-3 text-[11px] text-[#384e42] font-medium hidden sm:inline">
-                        Bihar Manufacturing • Aurangabad & Gaya
+                        {{ $siteSettings['hero_location_badge'] ?? 'Bihar Manufacturing • Aurangabad & Gaya' }}
                     </span>
                 </div>
 
@@ -322,20 +323,24 @@
                 <div class="bg-[#f6f8f3] rounded-xs p-7 border border-stone-200 hover:shadow-lg transition-all duration-300 flex flex-col justify-between text-center group">
                     <div>
                         <div class="relative w-20 h-20 mx-auto rounded-full bg-white border border-stone-200 shadow-sm p-1.5 flex items-center justify-center group-hover:scale-105 group-hover:shadow-md group-hover:border-[#203a31]/40 transition-all duration-300 mb-4">
-                            <div class="w-full h-full rounded-full border border-[#203a31]/20 flex items-center justify-center bg-white shadow-inner">
-                                <span class="font-serif-display font-bold text-2xl text-[#203a31] tracking-wider">
-                                    {{ $director['initials'] }}
-                                </span>
-                            </div>
+                            @if($director->photo_url)
+                                <img src="{{ asset(ltrim($director->photo_url, '/')) }}" alt="{{ $director->name }}" class="w-full h-full rounded-full object-cover">
+                            @else
+                                <div class="w-full h-full rounded-full border border-[#203a31]/20 flex items-center justify-center bg-white shadow-inner">
+                                    <span class="font-serif-display font-bold text-2xl text-[#203a31] tracking-wider">
+                                        {{ $director->initials }}
+                                    </span>
+                                </div>
+                            @endif
                         </div>
-                        <h3 class="text-lg font-serif-display font-medium text-[#203a31]">{{ $director['name'] }}</h3>
-                        <p class="text-[11px] font-bold text-[#525e3b] uppercase tracking-wider mt-0.5">{{ $director['role'] }}</p>
+                        <h3 class="text-lg font-serif-display font-medium text-[#203a31]">{{ $director->name }}</h3>
+                        <p class="text-[11px] font-bold text-[#525e3b] uppercase tracking-wider mt-0.5">{{ $director->role }}</p>
                         <p class="text-xs text-slate-600 mt-3 leading-relaxed">
-                            {{ $director['bio'] }}
+                            {{ $director->bio }}
                         </p>
                     </div>
                     <div class="mt-5 pt-3 border-t border-stone-200">
-                        <span class="text-[11px] font-semibold text-slate-400">Director • SMECA Industry Pvt Ltd</span>
+                        <span class="text-[11px] font-semibold text-slate-400">{{ $director->title }} • SMECA Industry Pvt Ltd</span>
                     </div>
                 </div>
             @endforeach
@@ -413,77 +418,29 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <!-- Testimonial 1: B2B OEM Client -->
-            <div class="bg-[#f6f8f3] p-8 rounded-xs border border-stone-200 hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                <div>
-                    <!-- Star Rating -->
-                    <div class="flex items-center gap-1 text-amber-500 mb-4">
-                        @for($i = 0; $i < 5; $i++)
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        @endfor
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed italic mb-6">
-                        "SMECA compounded and packaged our flagship Kumkumadi facial serum under private label. Their batch reproducibility, sterile cGMP filling, and active herbal stability exceeded our dermatological benchmarks. Exceptional turnkey partner."
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-stone-200/80 flex items-center justify-between">
+            @foreach($testimonials as $testimonial)
+                <div class="bg-[#f6f8f3] p-8 rounded-xs border border-stone-200 hover:shadow-md transition-all duration-300 flex flex-col justify-between">
                     <div>
-                        <h4 class="text-sm font-serif-display font-medium text-[#203a31]">Dr. Ananya Sen</h4>
-                        <p class="text-[11px] text-slate-500">Founder, Vedic Botanica D2C (Delhi)</p>
+                        <div class="flex items-center gap-1 text-amber-500 mb-4">
+                            @for($i = 0; $i < $testimonial->rating; $i++)
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            @endfor
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed italic mb-6">
+                            "{{ $testimonial->quote }}"
+                        </p>
                     </div>
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-[#203a31] bg-[#c0caa7]/30 px-2.5 py-0.5 rounded-xs border border-[#203a31]/15">
-                        OEM Brand
-                    </span>
-                </div>
-            </div>
-
-            <!-- Testimonial 2: Super Stockist / Distributor -->
-            <div class="bg-[#f6f8f3] p-8 rounded-xs border border-stone-200 hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center gap-1 text-amber-500 mb-4">
-                        @for($i = 0; $i < 5; $i++)
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        @endfor
+                    <div class="pt-4 border-t border-stone-200/80 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-sm font-serif-display font-medium text-[#203a31]">{{ $testimonial->name }}</h4>
+                            <p class="text-[11px] text-slate-500">{{ $testimonial->designation }}</p>
+                        </div>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-[#203a31] bg-[#c0caa7]/30 px-2.5 py-0.5 rounded-xs border border-[#203a31]/15">
+                            {{ $testimonial->badge }}
+                        </span>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed italic mb-6">
-                        "Distributing SMECA's herbal haircare and Ayurvedic pain balms across Gaya, Aurangabad, and Patna has yielded phenomenal retail repeat demand. Prompt freight dispatch and clear wholesale trade margins make them a joy to work with."
-                    </p>
                 </div>
-                <div class="pt-4 border-t border-stone-200/80 flex items-center justify-between">
-                    <div>
-                        <h4 class="text-sm font-serif-display font-medium text-[#203a31]">Rajesh Kumar Verma</h4>
-                        <p class="text-[11px] text-slate-500">MD, Magadh Distribution (Bihar)</p>
-                    </div>
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-[#203a31] bg-[#c0caa7]/30 px-2.5 py-0.5 rounded-xs border border-[#203a31]/15">
-                        Super Stockist
-                    </span>
-                </div>
-            </div>
-
-            <!-- Testimonial 3: B2C Customer -->
-            <div class="bg-[#f6f8f3] p-8 rounded-xs border border-stone-200 hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center gap-1 text-amber-500 mb-4">
-                        @for($i = 0; $i < 5; $i++)
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        @endfor
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed italic mb-6">
-                        "The SMECA Skincare Box with the Kumkumadi Face Cream and Hydra Cleanser completely balanced my skin. Zero synthetic burning, pure botanical nourishment, and my skin feels deeply supple and glowing every morning."
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-stone-200/80 flex items-center justify-between">
-                    <div>
-                        <h4 class="text-sm font-serif-display font-medium text-[#203a31]">Pooja Mishra</h4>
-                        <p class="text-[11px] text-slate-500">Skincare Enthusiast, Patna</p>
-                    </div>
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-[#203a31] bg-[#c0caa7]/30 px-2.5 py-0.5 rounded-xs border border-[#203a31]/15">
-                        Verified Buyer
-                    </span>
-                </div>
-            </div>
-
+            @endforeach
         </div>
 
     </div>
@@ -508,97 +465,21 @@
         </div>
 
         <div class="space-y-4">
-            
-            <!-- FAQ 1 -->
-            <details class="group bg-white rounded-xs border border-stone-200 p-5 sm:p-6 transition-all duration-200 open:shadow-xs">
-                <summary class="flex items-center justify-between cursor-pointer list-none text-left">
-                    <h3 class="text-sm sm:text-base font-serif-display font-medium text-[#203a31] pr-4">
-                        What product categories does SMECA Industry Private Limited formulate and manufacture?
-                    </h3>
-                    <span class="w-6 h-6 rounded-full bg-[#f6f8f3] border border-stone-300 flex items-center justify-center shrink-0 text-[#203a31] transition-transform duration-200 group-open:rotate-180">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </span>
-                </summary>
-                <div class="mt-4 pt-3 border-t border-stone-200 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    SMECA specializes in ethical personal care across six core verticals: <strong>Ayurvedic classical medicines</strong> (Kshirpak Tailams, herbal lepams), <strong>Advanced Skincare</strong> (Vitamin C serums, hydragels, moisturisers), <strong>Haircare</strong> (Bhringraj & Red Onion oils, sulfate-free cleansers), <strong>Natural Perfumes & Attars</strong>, and <strong>Wellness Balms</strong>. Custom compounds can also be formulated upon request.
-                </div>
-            </details>
-
-            <!-- FAQ 2 -->
-            <details class="group bg-white rounded-xs border border-stone-200 p-5 sm:p-6 transition-all duration-200 open:shadow-xs">
-                <summary class="flex items-center justify-between cursor-pointer list-none text-left">
-                    <h3 class="text-sm sm:text-base font-serif-display font-medium text-[#203a31] pr-4">
-                        How does the dynamic Product Enquiry system work?
-                    </h3>
-                    <span class="w-6 h-6 rounded-full bg-[#f6f8f3] border border-stone-300 flex items-center justify-center shrink-0 text-[#203a31] transition-transform duration-200 group-open:rotate-180">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </span>
-                </summary>
-                <div class="mt-4 pt-3 border-t border-stone-200 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Every product card on the website features an <strong>Enquire Now</strong> button. Clicking this automatically carries the product name and code into the inquiry modal, so you never need to re-type details. Once submitted, your inquiry is securely recorded in our Query Collection System, and our sales desk responds within 24 business hours.
-                </div>
-            </details>
-
-            <!-- FAQ 3 -->
-            <details class="group bg-white rounded-xs border border-stone-200 p-5 sm:p-6 transition-all duration-200 open:shadow-xs">
-                <summary class="flex items-center justify-between cursor-pointer list-none text-left">
-                    <h3 class="text-sm sm:text-base font-serif-display font-medium text-[#203a31] pr-4">
-                        Does SMECA offer Third-Party Manufacturing (OEM) and Private Labeling?
-                    </h3>
-                    <span class="w-6 h-6 rounded-full bg-[#f6f8f3] border border-stone-300 flex items-center justify-center shrink-0 text-[#203a31] transition-transform duration-200 group-open:rotate-180">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </span>
-                </summary>
-                <div class="mt-4 pt-3 border-t border-stone-200 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Yes. We provide complete turnkey OEM solutions for beauty startups, established direct-to-consumer (D2C) brands, and institutional stockists. This covers raw herb sourcing, custom lab formulation compounding, cGMP sterile filling, stability testing, primary packaging, label compliance, and statutory AYUSH documentation, with flexible low minimum order quantities (MOQs).
-                </div>
-            </details>
-
-            <!-- FAQ 4 -->
-            <details class="group bg-white rounded-xs border border-stone-200 p-5 sm:p-6 transition-all duration-200 open:shadow-xs">
-                <summary class="flex items-center justify-between cursor-pointer list-none text-left">
-                    <h3 class="text-sm sm:text-base font-serif-display font-medium text-[#203a31] pr-4">
-                        Where are your manufacturing and operating hubs located in Bihar?
-                    </h3>
-                    <span class="w-6 h-6 rounded-full bg-[#f6f8f3] border border-stone-300 flex items-center justify-center shrink-0 text-[#203a31] transition-transform duration-200 group-open:rotate-180">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </span>
-                </summary>
-                <div class="mt-4 pt-3 border-t border-stone-200 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Our registered corporate operations and primary formulation laboratories are centered in the <strong>Aurangabad and Gaya districts of Bihar, India</strong>. This strategic hub enables direct partnerships with regional herb farmers and solar drying yards while connecting directly to national rail and road freight corridors.
-                </div>
-            </details>
-
-            <!-- FAQ 5 -->
-            <details class="group bg-white rounded-xs border border-stone-200 p-5 sm:p-6 transition-all duration-200 open:shadow-xs">
-                <summary class="flex items-center justify-between cursor-pointer list-none text-left">
-                    <h3 class="text-sm sm:text-base font-serif-display font-medium text-[#203a31] pr-4">
-                        How can retail pharmacies, beauty stores, or distributors partner with SMECA?
-                    </h3>
-                    <span class="w-6 h-6 rounded-full bg-[#f6f8f3] border border-stone-300 flex items-center justify-center shrink-0 text-[#203a31] transition-transform duration-200 group-open:rotate-180">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </span>
-                </summary>
-                <div class="mt-4 pt-3 border-t border-stone-200 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    We welcome regional stockists and distributor partners across Bihar and Northern India. We support our channel partners with competitive wholesale dealer margins, fast dispatch schedules, point-of-sale marketing collateral, and structured staff product training. You can submit a partnership request via our <a href="{{ route('contact.index') }}" class="text-[#203a31] font-bold underline">Contact Page</a>.
-                </div>
-            </details>
-
-            <!-- FAQ 6 -->
-            <details class="group bg-white rounded-xs border border-stone-200 p-5 sm:p-6 transition-all duration-200 open:shadow-xs">
-                <summary class="flex items-center justify-between cursor-pointer list-none text-left">
-                    <h3 class="text-sm sm:text-base font-serif-display font-medium text-[#203a31] pr-4">
-                        Are all SMECA formulations 100% safe, toxin-free, and cruelty-free?
-                    </h3>
-                    <span class="w-6 h-6 rounded-full bg-[#f6f8f3] border border-stone-300 flex items-center justify-center shrink-0 text-[#203a31] transition-transform duration-200 group-open:rotate-180">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </span>
-                </summary>
-                <div class="mt-4 pt-3 border-t border-stone-200 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Absolutely. Every product batch is formulated without harmful parabens, phthalates, synthetic mineral oils, or prohibited harsh sulfates. We perform rigorous analytical tests for heavy metals, microbial safety, and pH compatibility, and never test on animals.
-                </div>
-            </details>
-
+            @foreach($faqs as $faq)
+                <details class="group bg-white rounded-xs border border-stone-200 p-5 sm:p-6 transition-all duration-200 open:shadow-xs">
+                    <summary class="flex items-center justify-between cursor-pointer list-none text-left">
+                        <h3 class="text-sm sm:text-base font-serif-display font-medium text-[#203a31] pr-4">
+                            {{ $faq->question }}
+                        </h3>
+                        <span class="w-6 h-6 rounded-full bg-[#f6f8f3] border border-stone-300 flex items-center justify-center shrink-0 text-[#203a31] transition-transform duration-200 group-open:rotate-180">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </span>
+                    </summary>
+                    <div class="mt-4 pt-3 border-t border-stone-200 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {{ $faq->answer }}
+                    </div>
+                </details>
+            @endforeach
         </div>
 
     </div>

@@ -9,6 +9,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InquiryAdminController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SiteContentAdminController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -66,6 +67,20 @@ Route::prefix('admin')->group(function (): void {
         Route::patch('/hero-slides/{heroSlide}', [HeroSlideAdminController::class, 'update'])->name('admin.hero-slides.update');
         Route::patch('/hero-slides/{heroSlide}/toggle', [HeroSlideAdminController::class, 'toggle'])->name('admin.hero-slides.toggle');
         Route::delete('/hero-slides/{heroSlide}', [HeroSlideAdminController::class, 'destroy'])->name('admin.hero-slides.destroy');
+        Route::get('/site-content', [SiteContentAdminController::class, 'index'])->name('admin.site-content');
+        Route::patch('/site-content/settings', [SiteContentAdminController::class, 'updateSettings'])->name('admin.site-settings.update');
+        Route::post('/site-content/directors', [SiteContentAdminController::class, 'storeDirector'])->name('admin.directors.store');
+        Route::patch('/site-content/directors/{director}', [SiteContentAdminController::class, 'updateDirector'])->name('admin.directors.update');
+        Route::delete('/site-content/directors/{director}', [SiteContentAdminController::class, 'destroyDirector'])->name('admin.directors.destroy');
+        Route::post('/site-content/testimonials', [SiteContentAdminController::class, 'storeTestimonial'])->name('admin.testimonials.store');
+        Route::patch('/site-content/testimonials/{testimonial}', [SiteContentAdminController::class, 'updateTestimonial'])->name('admin.testimonials.update');
+        Route::delete('/site-content/testimonials/{testimonial}', [SiteContentAdminController::class, 'destroyTestimonial'])->name('admin.testimonials.destroy');
+        Route::post('/site-content/faqs', [SiteContentAdminController::class, 'storeFaq'])->name('admin.faqs.store');
+        Route::patch('/site-content/faqs/{faq}', [SiteContentAdminController::class, 'updateFaq'])->name('admin.faqs.update');
+        Route::delete('/site-content/faqs/{faq}', [SiteContentAdminController::class, 'destroyFaq'])->name('admin.faqs.destroy');
+        Route::post('/site-content/milestones', [SiteContentAdminController::class, 'storeMilestone'])->name('admin.milestones.store');
+        Route::patch('/site-content/milestones/{milestone}', [SiteContentAdminController::class, 'updateMilestone'])->name('admin.milestones.update');
+        Route::delete('/site-content/milestones/{milestone}', [SiteContentAdminController::class, 'destroyMilestone'])->name('admin.milestones.destroy');
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
     });
 });

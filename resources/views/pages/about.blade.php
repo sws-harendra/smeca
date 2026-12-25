@@ -212,26 +212,30 @@
             @foreach($directors as $director)
                 <div class="bg-white rounded-3xl p-8 border border-stone-200 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row gap-6 items-start">
                     
-                    <!-- Director Avatar/Monogram Seal -->
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white text-[#203a31] p-2 flex items-center justify-center shrink-0 shadow-sm border border-stone-200 group-hover:scale-105 group-hover:shadow-md transition-all duration-300">
-                        <div class="w-full h-full rounded-xl border border-[#203a31]/20 flex items-center justify-center bg-white">
-                            <span class="font-serif-display font-bold text-3xl text-[#203a31]">
-                                {{ substr($director['name'], 0, 1) }}
-                            </span>
-                        </div>
+                    <!-- Director Photo or Monogram Seal -->
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white text-[#203a31] p-2 flex items-center justify-center shrink-0 shadow-sm border border-stone-200 group-hover:scale-105 group-hover:shadow-md transition-all duration-300 overflow-hidden">
+                        @if($director->photo_url)
+                            <img src="{{ asset(ltrim($director->photo_url, '/')) }}" alt="{{ $director->name }}" class="w-full h-full object-cover rounded-xl">
+                        @else
+                            <div class="w-full h-full rounded-xl border border-[#203a31]/20 flex items-center justify-center bg-white">
+                                <span class="font-serif-display font-bold text-3xl text-[#203a31]">
+                                    {{ $director->initials ?: substr($director->name, 0, 1) }}
+                                </span>
+                            </div>
+                        @endif
                     </div>
 
                     <!-- Details -->
                     <div class="space-y-2 flex-1">
                         <div class="flex items-center justify-between">
-                            <h3 class="text-xl font-bold font-serif-display text-emerald-950">{{ $director['name'] }}</h3>
+                            <h3 class="text-xl font-bold font-serif-display text-emerald-950">{{ $director->name }}</h3>
                             <span class="bg-emerald-50 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-emerald-200">
-                                {{ $director['title'] }}
+                                {{ $director->title }}
                             </span>
                         </div>
-                        <p class="text-xs font-bold text-amber-700 tracking-wide">{{ $director['focus'] }}</p>
+                        <p class="text-xs font-bold text-amber-700 tracking-wide">{{ $director->focus ?: $director->role }}</p>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
-                            {{ $director['bio'] }}
+                            {{ $director->bio }}
                         </p>
                         <div class="pt-3 flex items-center gap-2 text-[11px] text-slate-500 font-medium">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
@@ -265,9 +269,9 @@
                     <!-- Content Card -->
                     <div class="ml-10 md:ml-0 md:w-1/2 {{ $index % 2 == 0 ? 'md:pl-10 text-left' : 'md:pr-10 md:text-right' }}">
                         <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 shadow-2xs">
-                            <span class="text-xs font-bold text-amber-700 uppercase tracking-wider">{{ $milestone['year'] }}</span>
-                            <h4 class="text-base font-bold font-serif-display text-emerald-950 mt-1">{{ $milestone['title'] }}</h4>
-                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">{{ $milestone['description'] }}</p>
+                            <span class="text-xs font-bold text-amber-700 uppercase tracking-wider">{{ $milestone->year }}</span>
+                            <h4 class="text-base font-bold font-serif-display text-emerald-950 mt-1">{{ $milestone->title }}</h4>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">{{ $milestone->description }}</p>
                         </div>
                     </div>
 

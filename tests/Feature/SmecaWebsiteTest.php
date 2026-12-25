@@ -3,9 +3,14 @@
 namespace Tests\Feature;
 
 use App\Models\Category;
+use App\Models\Director;
+use App\Models\Faq;
 use App\Models\HeroSlide;
 use App\Models\Inquiry;
+use App\Models\Milestone;
 use App\Models\Product;
+use App\Models\SiteSetting;
+use App\Models\Testimonial;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
@@ -512,5 +517,96 @@ class SmecaWebsiteTest extends TestCase
         $deleteResponse->assertRedirect('/admin/hero-slides');
         $this->assertDatabaseMissing('hero_slides', ['id' => $slide->id]);
         $this->assertFileDoesNotExist($uploadedFilePath);
+    }
+
+    /**
+     * Test admin login page does not display hardcoded credentials.
+     */
+    public function test_admin_login_page_hides_default_credentials(): void
+    {
+        $response = $this->get('/admin/login');
+
+        $response->assertStatus(200);
+        $response->assertDontSee('admin@123');
+        $response->assertDontSee('admin@smeca.com');
+        $response->assertDontSee('Default Access Credentials');
+    }
+
+    /**
+     * Test admin can manage directors, site settings, testimonials, FAQs, and milestones and changes reflect publicly.
+     */
+    public function test_admin_can_update_directors_and_static_site_content(): void
+    {
+        $user = \App\Models\User::first() ?? \App\Models\User::factory()->create();
+
+        // Update site settings
+        $this->actingAs($user)->patch('/admin/site-content/settings', [
+            'hero_title' => 'SMECA Custom Herbal Soap',
+            'hero_subtitle' => 'Updated subtitle from Admin.',
+            'hero_price_label' => 'Special launch pack at',
+            'hero_price_value' => '₹999.00',
+            'hero_price_note' => '(Direct Factory)',
+            'hero_cta_text' => 'Buy Herbal Box',
+            'hero_location_badge' => 'Aurangabad & Gaya, Bihar',
+            'company_description' => 'Updated company footer description.',
+            'operating_region' => 'South Bihar',
+            'contact_phone' => '+91 99999 88888',
+            'contact_email' => 'hello@smeca.test',
+            'contact_hours' => 'Mon-Sat 10-6',
+            'aurangabad_address' => 'New Aurangabad Plant',
+            'gaya_address' => 'New Gaya Hub',
+            'footer_copyright' => '© 2026 SMECA Updated',
+        ])->assertRedirect('/admin/site-content');
+
+        // Add a new Director
+        $this->actingAs($user)->post('/admin/site-content/directors', [
+            'name' => 'Amitabh Sinha',
+            'title' => 'Managing Director',
+            'role' => 'Director & Clinical Operations',
+            'focus' => 'Quality & R&D',
+            'bio' => 'Leads clinical quality assurance.',
+            'is_active' => '1',
+        ])->assertRedirect('/admin/site-content');
+
+        // Add Testimonial, FAQ, Milestone
+        $this->actingAs($user)->post('/admin/site-content/testimonials', [
+            'name' => 'Meera Devi',
+            'designation' => 'Distributor, Gaya',
+            'badge' => 'Partner',
+            'rating' => 5,
+            'quote' => 'Authentic herbal soaps with great repeat demand.',
+        ])->assertRedirect('/admin/site-content');
+
+        $this->actingAs($user)->post('/admin/site-content/faqs', [
+            'question' => 'Is SMECA Herbal Soap paraben free?',
+            'answer' => 'Yes, 100% paraben and sulfate free.',
+        ])->assertRedirect('/admin/site-content');
+
+        $this->actingAs($user)->post('/admin/site-content/milestones', [
+            'year' => '2027',
+            'title' => 'New Herbal Soap Line',
+            'description' => 'Expanded bathing soap production.',
+        ])->assertRedirect('/admin/site-content');
+
+        // Verify public pages reflect all admin updates
+        $home = $this->get('/');
+        $home->assertStatus(200);
+        $home->assertSee('SMECA Custom Herbal Soap');
+        $home->assertSee('₹999.00');
+        $home->assertSee('Amitabh Sinha');
+        $home->assertSee('Meera Devi');
+        $home->assertSee('Is SMECA Herbal Soap paraben free?');
+        $home->assertSee('© 2026 SMECA Updated');
+
+        $about = $this->get('/about-us');
+        $about->assertStatus(200);
+        $about->assertSee('Amitabh Sinha');
+        $about->assertSee('New Herbal Soap Line');
+
+        $contact = $this->get('/contact-us');
+        $contact->assertStatus(200);
+        $contact->assertSee('+91 99999 88888');
+        $contact->assertSee('New Aurangabad Plant');
+        $contact->assertSee('Amitabh Sinha');
     }
 }
