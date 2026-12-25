@@ -3,9 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\Category;
+use App\Models\HeroSlide;
 use App\Models\Inquiry;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 class SmecaWebsiteTest extends TestCase
@@ -423,5 +426,91 @@ class SmecaWebsiteTest extends TestCase
         $this->assertDatabaseMissing('products', [
             'id' => $product->id,
         ]);
+    }
+
+    /**
+     * Test admin can upload a custom image file when creating and updating a formulation.
+     */
+    public function test_admin_can_upload_product_image_on_create_and_update(): void
+    {
+        $user = \App\Models\User::first() ?? \App\Models\User::factory()->create();
+        $category = Category::first();
+
+        $createResponse = $this->actingAs($user)->post('/admin/products', [
+            'name' => 'SMECA Uploaded Herbal Soap',
+            'category_id' => $category->id,
+            'status' => 'Available',
+            'short_description' => 'Custom uploaded herbal soap.',
+            'image' => UploadedFile::fake()->image('soap-front.png', 200, 200),
+        ]);
+
+        $createResponse->assertRedirect('/admin/products');
+
+        $product = Product::where('slug', 'smeca-uploaded-herbal-soap')->firstOrFail();
+        $firstImagePath = $product->image_url;
+        $this->assertStringStartsWith('/images/products/', $firstImagePath);
+        $this->assertFileExists(public_path(ltrim($firstImagePath, '/')));
+
+        $updateResponse = $this->actingAs($user)->put('/admin/products/' . $product->id, [
+            'name' => 'SMECA Uploaded Herbal Soap',
+            'category_id' => $category->id,
+            'status' => 'Available',
+            'short_description' => 'Updated custom uploaded herbal soap.',
+            'image' => UploadedFile::fake()->image('soap-updated.jpg', 200, 200),
+        ]);
+
+        $updateResponse->assertRedirect('/admin/products');
+        $product->refresh();
+
+        $secondImagePath = $product->image_url;
+        $this->assertNotEquals($firstImagePath, $secondImagePath);
+        $this->assertFileDoesNotExist(public_path(ltrim($firstImagePath, '/')));
+        $this->assertFileExists(public_path(ltrim($secondImagePath, '/')));
+
+        // Cleanup uploaded test file
+        File::delete(public_path(ltrim($secondImagePath, '/')));
+    }
+
+    /**
+     * Test home page renders admin-managed hero slides and admin can upload, toggle, and delete slides.
+     */
+    public function test_admin_can_manage_hero_slides_and_home_displays_active_slides(): void
+    {
+        $user = \App\Models\User::first() ?? \App\Models\User::factory()->create();
+
+        // Admin creates a custom hero slide via upload
+        $createResponse = $this->actingAs($user)->post('/admin/hero-slides', [
+            'title' => 'Custom Admin Hero Soap',
+            'sort_order' => 10,
+            'is_active' => '1',
+            'image' => UploadedFile::fake()->image('hero-custom.png', 400, 400),
+        ]);
+
+        $createResponse->assertRedirect('/admin/hero-slides');
+
+        $slide = HeroSlide::where('title', 'Custom Admin Hero Soap')->firstOrFail();
+        $this->assertStringStartsWith('/images/hero-slides/', $slide->image_url);
+        $this->assertFileExists(public_path(ltrim($slide->image_url, '/')));
+
+        // Home page renders the active slide image from Admin
+        $homeActive = $this->get('/');
+        $homeActive->assertStatus(200);
+        $homeActive->assertSee($slide->image_url);
+
+        // Admin pauses the slide
+        $toggleResponse = $this->actingAs($user)->patch('/admin/hero-slides/' . $slide->id . '/toggle');
+        $toggleResponse->assertRedirect('/admin/hero-slides');
+        $this->assertFalse($slide->fresh()->is_active);
+
+        // Paused slide is no longer shown on home
+        $homePaused = $this->get('/');
+        $homePaused->assertDontSee($slide->image_url);
+
+        // Admin deletes slide and uploaded file is removed
+        $uploadedFilePath = public_path(ltrim($slide->image_url, '/'));
+        $deleteResponse = $this->actingAs($user)->delete('/admin/hero-slides/' . $slide->id);
+        $deleteResponse->assertRedirect('/admin/hero-slides');
+        $this->assertDatabaseMissing('hero_slides', ['id' => $slide->id]);
+        $this->assertFileDoesNotExist($uploadedFilePath);
     }
 }

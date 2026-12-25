@@ -16,9 +16,9 @@
              COLUMN 1 (Left): Tall Organic Bottles & Branches Photo
              ======================================================== -->
         <div class="md:col-span-4 h-full relative bg-[#f2ede6] min-h-[420px] md:min-h-0 border-b md:border-b-0 md:border-r border-stone-200 group overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=80" 
-                 alt="SMECA Organic Skincare Bottles with Botanical Branches" 
-                 class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700">
+            <img src="{{ asset('images/smeca-soap-green-open.png') }}" 
+                 alt="SMECA Herbal Bathing Soap Open Pack" 
+                 class="w-full h-full object-contain p-5 drop-shadow-xl group-hover:scale-102 transition-transform duration-700">
             <div class="absolute bottom-5 left-5 bg-white/95 backdrop-blur-xs text-[#203a31] text-[10px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-sm border border-stone-200 shadow-xs">
                 SMECA Organics
             </div>
@@ -67,11 +67,11 @@
                 </div>
             </div>
 
-            <!-- Row 3: 'PERFUMES & SCENTS' Dark Card with Bottom-Left Arrow Tab -->
-            <div class="relative bg-stone-900 flex-1 min-h-[190px] md:min-h-0 md:h-[38%] overflow-hidden group">
+            <!-- Row 3: 'PERFUMES & SCENTS' Card with Bottom-Left Arrow Tab -->
+            <div class="relative bg-[#eef2e6] flex-1 min-h-[190px] md:min-h-0 md:h-[38%] overflow-hidden group">
                 <img src="{{ $perfumesPost['image_url'] }}" 
                      alt="{{ $perfumesPost['title'] }}" 
-                     class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
+                     class="w-full h-full object-contain p-4 drop-shadow-lg group-hover:scale-105 transition-transform duration-500">
                 
                 <!-- Top Text Overlay: PERFUMES & SCENTS -->
                 <div class="absolute top-4 left-5 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] drop-shadow-md">
@@ -81,7 +81,7 @@
                 <!-- Bottom Left Arrow Tab Button -->
                 <a href="{{ route('blog.show', $perfumesPost['slug']) }}" 
                    aria-label="Read Perfumes Article"
-                   class="absolute bottom-4 left-0 bg-[#203a31] hover:bg-blue-600 text-white w-9 h-9 sm:w-10 sm:h-10 rounded-r-md flex items-center justify-center shadow-lg transition-colors">
+                   class="absolute bottom-4 left-0 bg-[#203a31] hover:bg-[#385b4c] text-white w-9 h-9 sm:w-10 sm:h-10 rounded-r-md flex items-center justify-center shadow-lg transition-colors">
                     <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                 </a>
             </div>
@@ -94,10 +94,10 @@
         <div class="md:col-span-4 h-full flex flex-col overflow-hidden">
             
             <!-- Row 1: 'COSMETICS' Photo Card -->
-            <div class="relative bg-stone-100 min-h-[190px] md:min-h-0 md:h-[42%] overflow-hidden border-b border-stone-200 group">
-                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80" 
-                     alt="SMECA Cosmetics Collection" 
-                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="relative bg-[#f6f8f3] min-h-[190px] md:min-h-0 md:h-[42%] overflow-hidden border-b border-stone-200 group">
+                <img src="{{ asset('images/smeca-soap-blue-box.png') }}" 
+                     alt="SMECA Herbal Bathing Soap Collection" 
+                     class="w-full h-full object-contain p-4 drop-shadow-lg group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute bottom-4 left-5 text-[#203a31] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] bg-white/95 backdrop-blur-xs px-3 py-1 rounded-sm shadow-2xs border border-stone-200">
                     COSMETICS
                 </div>
@@ -164,10 +164,10 @@
                 <article class="bg-[#f6f8f3] rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
                     <div>
                         <!-- Article Thumbnail -->
-                        <div class="relative h-56 overflow-hidden bg-stone-200">
+                        <div class="relative h-56 overflow-hidden bg-gradient-to-b from-[#eef2e6] to-[#e4ead9] p-3">
                             <img src="{{ $article['image_url'] }}" 
                                  alt="{{ $article['title'] }}" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                 class="w-full h-full object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute top-3 left-3 bg-[#203a31]/90 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm shadow-xs">
                                 {{ $article['category'] }}
                             </div>
@@ -202,7 +202,7 @@
                             </div>
                         </div>
                         <a href="{{ route('blog.show', $article['slug']) }}" 
-                           class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-xs shadow-xs transition">
+                           class="bg-[#203a31] hover:bg-[#142620] text-white text-xs font-semibold px-4 py-2 rounded-xs shadow-xs transition">
                             Read &rarr;
                         </a>
                     </div>
@@ -211,7 +211,7 @@
                 <div class="col-span-full py-16 text-center bg-stone-50 rounded-2xl p-8 border border-stone-200">
                     <h4 class="text-lg font-serif-display text-[#203a31]">No articles found in this topic</h4>
                     <p class="text-xs text-slate-500 mt-1">Try switching categories or view all topics.</p>
-                    <a href="{{ route('blog.index') }}" class="mt-4 inline-block bg-blue-600 text-white text-xs font-semibold px-4 py-2 rounded-xs">
+                    <a href="{{ route('blog.index') }}" class="mt-4 inline-block bg-[#203a31] hover:bg-[#142620] text-white text-xs font-semibold px-4 py-2 rounded-xs">
                         View All Articles
                     </a>
                 </div>
@@ -240,7 +240,7 @@
             </div>
             <div class="shrink-0 flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
                 <button onclick="openEnquiryModal('Custom Blog Formulation Inquiry', null, 'b2b_oem')" 
-                        class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs sm:text-sm px-7 py-3.5 rounded-xs tracking-wide shadow-xs transition cursor-pointer text-center">
+                        class="bg-[#c0caa7] hover:bg-[#d2dcba] text-[#203a31] font-semibold text-xs sm:text-sm px-7 py-3.5 rounded-xs tracking-wide shadow-xs transition cursor-pointer text-center">
                     Discuss Formulation Project &rarr;
                 </button>
                 <a href="{{ route('contact.index') }}" 

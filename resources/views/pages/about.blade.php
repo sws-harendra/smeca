@@ -63,8 +63,8 @@
             <div class="lg:col-span-6">
                 <div class="grid grid-cols-2 gap-4">
                     <div class="space-y-4">
-                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80" 
-                             alt="Botanical extracts" class="rounded-2xl shadow-md object-cover h-56 w-full">
+                        <img src="{{ asset('images/smeca-soap-green-box.png') }}" 
+                             alt="SMECA Herbal Bathing Soap" class="rounded-2xl shadow-md object-contain bg-gradient-to-b from-[#f6f8f3] to-[#eef2e6] p-3 drop-shadow-md h-56 w-full">
                         <div class="bg-white text-[#203a31] p-5 rounded-2xl border border-stone-200 shadow-xs">
                             <span class="text-2xl font-bold font-serif-display text-[#203a31]">AYUSH</span>
                             <p class="text-xs text-slate-600 mt-1">Formulations adhere to classical Ayurvedic pharmacopoeia texts and safety monographs.</p>
@@ -75,8 +75,8 @@
                             <span class="text-2xl font-bold font-serif-display text-emerald-950">Bihar Hub</span>
                             <p class="text-xs text-slate-700 mt-1">Fostering local agricultural empowerment across Aurangabad and Gaya districts.</p>
                         </div>
-                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" 
-                             alt="Aloe vera and herbs" class="rounded-2xl shadow-md object-cover h-56 w-full">
+                        <img src="{{ asset('images/smeca-soap-blue-box.png') }}" 
+                             alt="SMECA Herbal Bathing Soap Box" class="rounded-2xl shadow-md object-contain bg-gradient-to-b from-[#f6f8f3] to-[#eef2e6] p-3 drop-shadow-md h-56 w-full">
                     </div>
                 </div>
             </div>

@@ -6,7 +6,7 @@ export function initMagneticElements() {
 
     // Target buttons, action links, and social icons
     const magneticTargets = document.querySelectorAll(
-        'button, a.bg-blue-600, a.rounded-xs, [data-magnetic], .magnetic-item, header nav a, header button'
+        'button, a.rounded-xs, [data-magnetic], .magnetic-item, header nav a, header button'
     );
 
     magneticTargets.forEach((el) => {

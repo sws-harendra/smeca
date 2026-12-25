@@ -44,8 +44,8 @@
         </div>
 
         <!-- Featured Image -->
-        <div class="rounded-3xl overflow-hidden shadow-lg border border-stone-200 mb-10 bg-stone-100">
-            <img src="{{ $article['image_url'] }}" alt="{{ $article['title'] }}" class="w-full h-80 sm:h-[450px] object-cover">
+        <div class="rounded-3xl overflow-hidden shadow-lg border border-stone-200 mb-10 bg-gradient-to-b from-[#f6f8f3] to-[#eef2e6] p-5">
+            <img src="{{ $article['image_url'] }}" alt="{{ $article['title'] }}" class="w-full h-80 sm:h-[450px] object-contain drop-shadow-lg">
         </div>
 
         <!-- Article Body -->
@@ -98,7 +98,7 @@
                 </p>
             </div>
             <button onclick="openEnquiryModal('{{ addslashes($article['title']) }}', null, 'b2b_oem')"
-                    class="shrink-0 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs sm:text-sm px-6 py-3 rounded-xs shadow-xs transition cursor-pointer">
+                    class="shrink-0 bg-[#c0caa7] hover:bg-[#d2dcba] text-[#203a31] font-semibold text-xs sm:text-sm px-6 py-3 rounded-xs shadow-xs transition cursor-pointer">
                 Submit Product Enquiry &rarr;
             </button>
         </div>
@@ -118,7 +118,7 @@
             @foreach($relatedArticles as $related)
                 <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col justify-between group">
                     <div>
-                        <img src="{{ $related['image_url'] }}" alt="{{ $related['title'] }}" class="h-48 w-full object-cover">
+                        <img src="{{ $related['image_url'] }}" alt="{{ $related['title'] }}" class="h-48 w-full object-contain bg-gradient-to-b from-[#f6f8f3] to-[#eef2e6] p-3 drop-shadow-sm">
                         <div class="p-6">
                             <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">{{ $related['category'] }}</span>
                             <h4 class="text-base font-serif-display font-medium text-[#203a31] group-hover:text-blue-700 transition mt-1 line-clamp-2">

@@ -7,9 +7,9 @@
          data-b2b="{{ $product->b2b_available ? '1' : '0' }}">
         
         <!-- Image Container -->
-        <div class="relative h-64 overflow-hidden bg-stone-100">
+        <div class="relative h-64 overflow-hidden bg-gradient-to-b from-[#f6f8f3] to-[#eef2e6] p-3">
             <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                 class="w-full h-full object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-500">
             
             <!-- Category and Ayurvedic Badges -->
             <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
@@ -72,7 +72,7 @@
                 <!-- Enquire Now button carries product details to modal -->
                 <button type="button"
                         onclick="openEnquiryModal('{{ addslashes($product->name) }}', {{ $product->id }}, 'product')"
-                        class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-4 py-2 rounded-xl transition flex items-center gap-1.5 shadow-2xs cursor-pointer">
+                        class="bg-[#203a31] hover:bg-[#142620] text-white text-xs font-medium px-4 py-2 rounded-xl transition flex items-center gap-1.5 shadow-2xs cursor-pointer">
                     <span>Enquire Now</span>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </button>
@@ -89,7 +89,7 @@
         <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
             Try adjusting your search keyword or switching category tabs to find matching cosmetic and Ayurvedic products.
         </p>
-        <a href="{{ route('products.index') }}" class="mt-4 inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
+        <a href="{{ route('products.index') }}" class="mt-4 inline-flex items-center gap-2 bg-[#203a31] hover:bg-[#142620] text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
             Reset Filters
         </a>
     </div>

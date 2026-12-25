@@ -45,7 +45,7 @@
         </div>
 
         <!-- Master Form -->
-        <form id="productMasterForm" method="POST" action="{{ route('admin.products.store') }}" class="p-6 sm:p-7 max-h-[calc(88vh-130px)] overflow-y-auto custom-theme-scroll space-y-6">
+        <form id="productMasterForm" method="POST" action="{{ route('admin.products.store') }}" enctype="multipart/form-data" class="p-6 sm:p-7 max-h-[calc(88vh-130px)] overflow-y-auto custom-theme-scroll space-y-6">
             @csrf
             <input type="hidden" name="_method" id="productModalMethod" value="POST">
 
@@ -188,29 +188,43 @@
                     </div>
                 </div>
 
-                <!-- Product Image with Live Preview -->
+                <!-- Product Image Upload with Live Preview -->
                 <div class="mt-4">
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Product Image URL / Asset Path</label>
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-xl bg-stone-100 border border-stone-200 overflow-hidden shrink-0 flex items-center justify-center shadow-inner">
-                            <img id="pm_image_preview" src="/images/hero-box.png" alt="Preview" 
-                                 class="w-full h-full object-cover"
-                                 onerror="this.src='/images/hero-box.png'">
+                    <label for="pm_image_file" class="block text-xs font-bold text-slate-700 mb-1.5">Product Image Upload</label>
+                    <input type="hidden" id="pm_image_url" name="image_url" value="/images/smeca-soap-blue-box.png">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 bg-white border border-stone-300 rounded-xl p-3 shadow-2xs">
+                        <div class="w-16 h-16 rounded-xl bg-[#f6f8f3] border border-stone-200 overflow-hidden shrink-0 flex items-center justify-center shadow-inner">
+                            <img id="pm_image_preview" src="/images/smeca-soap-blue-box.png" alt="Preview" 
+                                 class="w-full h-full object-contain p-1"
+                                 onerror="this.src='/images/smeca-soap-blue-box.png'">
                         </div>
-                        <div class="flex-1 min-w-0">
-                            <input type="text" id="pm_image_url" name="image_url"
-                                   placeholder="https://... or /images/hero-box.png"
-                                   oninput="updateImagePreview(this.value)"
-                                   class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:border-[#203a31] focus:ring-1 focus:ring-[#203a31] focus:outline-hidden transition shadow-2xs">
+                        <div class="flex-1 min-w-0 space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label for="pm_image_file"
+                                       class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#203a31] hover:bg-[#14221c] text-white text-xs font-semibold cursor-pointer transition shadow-2xs">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                    <span>Choose Image File</span>
+                                </label>
+                                <input type="file" id="pm_image_file" name="image" accept="image/png,image/jpeg,image/webp,image/jpg"
+                                       onchange="handleImageFileSelect(this)"
+                                       class="sr-only">
+                                <button type="button" id="pm_clear_file_btn" onclick="clearSelectedImageFile()"
+                                        class="hidden text-[11px] font-semibold text-red-600 hover:text-red-700 px-2 py-1 rounded-md hover:bg-red-50 transition cursor-pointer">
+                                    Remove Selected
+                                </button>
+                            </div>
+                            <p id="pm_image_filename" class="text-[11px] text-slate-500 truncate">
+                                PNG, JPG, or WEBP up to 4 MB. Current image is kept if no new file is selected.
+                            </p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 mt-2">
                         <span class="text-[10px] text-slate-400">Quick Presets:</span>
-                        <button type="button" onclick="setPresetImage('/images/hero-box.png')" class="text-[10px] text-emerald-700 hover:underline">SMECA Box</button>
+                        <button type="button" onclick="setPresetImage('/images/smeca-soap-blue-box.png')" class="text-[10px] text-emerald-700 hover:underline cursor-pointer">Blue Soap Box</button>
                         <span class="text-slate-300">•</span>
-                        <button type="button" onclick="setPresetImage('/images/smeca-luxury-box.jpg')" class="text-[10px] text-emerald-700 hover:underline">Luxury Box</button>
+                        <button type="button" onclick="setPresetImage('/images/smeca-soap-green-box.png')" class="text-[10px] text-emerald-700 hover:underline cursor-pointer">Green Soap Box</button>
                         <span class="text-slate-300">•</span>
-                        <button type="button" onclick="setPresetImage('https://images.unsplash.com/photo-1608248597359-22a36b4d3701?auto=format&fit=crop&w=800&q=80')" class="text-[10px] text-emerald-700 hover:underline">Kumkumadi Bottle</button>
+                        <button type="button" onclick="setPresetImage('/images/smeca-soap-green-open.png')" class="text-[10px] text-emerald-700 hover:underline cursor-pointer">Green Open Box</button>
                     </div>
                 </div>
             </div>
@@ -275,16 +289,64 @@
     function updateImagePreview(url) {
         const preview = document.getElementById('pm_image_preview');
         if (preview) {
-            preview.src = (url && url.trim()) ? url.trim() : '/images/hero-box.png';
+            preview.src = (url && url.trim()) ? url.trim() : '/images/smeca-soap-blue-box.png';
         }
     }
 
+    function handleImageFileSelect(input) {
+        const file = input.files && input.files[0];
+        const filenameEl = document.getElementById('pm_image_filename');
+        const clearBtn = document.getElementById('pm_clear_file_btn');
+
+        if (!file) {
+            clearSelectedImageFile();
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            updateImagePreview(e.target.result);
+        };
+        reader.readAsDataURL(file);
+
+        if (filenameEl) {
+            const sizeKb = Math.max(1, Math.round(file.size / 1024));
+            filenameEl.textContent = 'Selected: ' + file.name + ' (' + sizeKb + ' KB)';
+        }
+        if (clearBtn) {
+            clearBtn.classList.remove('hidden');
+        }
+    }
+
+    function clearSelectedImageFile() {
+        const fileInput = document.getElementById('pm_image_file');
+        const hiddenInput = document.getElementById('pm_image_url');
+        const filenameEl = document.getElementById('pm_image_filename');
+        const clearBtn = document.getElementById('pm_clear_file_btn');
+
+        if (fileInput) {
+            fileInput.value = '';
+        }
+        if (filenameEl) {
+            filenameEl.textContent = 'PNG, JPG, or WEBP up to 4 MB. Current image is kept if no new file is selected.';
+        }
+        if (clearBtn) {
+            clearBtn.classList.add('hidden');
+        }
+        updateImagePreview(hiddenInput ? hiddenInput.value : '/images/smeca-soap-blue-box.png');
+    }
+
     function setPresetImage(url) {
+        const fileInput = document.getElementById('pm_image_file');
         const input = document.getElementById('pm_image_url');
+        if (fileInput) {
+            fileInput.value = '';
+        }
         if (input) {
             input.value = url;
-            updateImagePreview(url);
         }
+        clearSelectedImageFile();
+        updateImagePreview(url);
     }
 
     function openCreateProductModal() {
@@ -311,7 +373,8 @@
         document.getElementById('pm_b2b_available').checked = true;
         document.getElementById('pm_is_featured').checked = false;
         document.getElementById('pm_status').value = 'Available';
-        updateImagePreview('/images/hero-box.png');
+        document.getElementById('pm_image_url').value = '/images/smeca-soap-blue-box.png';
+        clearSelectedImageFile();
 
         modal.classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
@@ -335,7 +398,7 @@
         document.getElementById('pm_status').value = product.status || 'Available';
         document.getElementById('pm_key_ingredients').value = product.key_ingredients || '';
         document.getElementById('pm_benefits').value = product.benefits || '';
-        document.getElementById('pm_image_url').value = product.image_url || '';
+        document.getElementById('pm_image_url').value = product.image_url || '/images/smeca-soap-blue-box.png';
         document.getElementById('pm_short_description').value = product.short_description || '';
         document.getElementById('pm_description').value = product.description || '';
 
@@ -343,7 +406,7 @@
         document.getElementById('pm_b2b_available').checked = Boolean(product.b2b_available);
         document.getElementById('pm_is_featured').checked = Boolean(product.is_featured);
 
-        updateImagePreview(product.image_url);
+        clearSelectedImageFile();
 
         // Update header for Edit Mode
         document.getElementById('productModalTitle').textContent = 'Edit Formulation: ' + (product.name || '');

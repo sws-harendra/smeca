@@ -48,7 +48,7 @@ export function initMicroInteractions() {
     // 2. Button Spring Physics on Hover & Press (Desktop)
     if (window.matchMedia('(pointer: fine)').matches) {
         const actionButtons = document.querySelectorAll(
-            'button.bg-blue-600, a.bg-blue-600, .category-filter-btn, header nav a'
+            'button.shine-effect, button[type="submit"], a.rounded-xs, .category-filter-btn, header nav a'
         );
 
         actionButtons.forEach((btn) => {

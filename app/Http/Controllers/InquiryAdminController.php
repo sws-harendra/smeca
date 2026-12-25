@@ -8,6 +8,8 @@ use App\Models\Product;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class InquiryAdminController extends Controller
@@ -163,24 +165,9 @@ class InquiryAdminController extends Controller
      */
     public function storeProduct(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'category_id' => ['required', 'exists:categories,id'],
-            'tagline' => ['nullable', 'string', 'max:255'],
-            'short_description' => ['required', 'string'],
-            'description' => ['nullable', 'string'],
-            'volume_size' => ['nullable', 'string', 'max:100'],
-            'moq' => ['nullable', 'string', 'max:100'],
-            'key_ingredients' => ['nullable', 'string', 'max:500'],
-            'benefits' => ['nullable', 'string', 'max:500'],
-            'image_url' => ['nullable', 'string', 'max:500'],
-            'status' => ['required', 'string', 'max:50'],
-            'is_ayurvedic' => ['nullable', 'boolean'],
-            'b2b_available' => ['nullable', 'boolean'],
-            'is_featured' => ['nullable', 'boolean'],
-        ]);
+        $validated = $this->validateProductPayload($request);
 
-        $slug = \Illuminate\Support\Str::slug($validated['name']);
+        $slug = Str::slug($validated['name']);
         $originalSlug = $slug;
         $counter = 1;
         while (Product::where('slug', $slug)->exists()) {
@@ -192,7 +179,8 @@ class InquiryAdminController extends Controller
         $validated['is_ayurvedic'] = $request->boolean('is_ayurvedic');
         $validated['b2b_available'] = $request->boolean('b2b_available');
         $validated['is_featured'] = $request->boolean('is_featured');
-        $validated['image_url'] = !empty($validated['image_url']) ? $validated['image_url'] : '/images/hero-box.png';
+        $validated['image_url'] = $this->resolveProductImage($request, $validated['name'], $validated['image_url'] ?? null);
+        unset($validated['image']);
 
         Product::create($validated);
 
@@ -204,25 +192,10 @@ class InquiryAdminController extends Controller
      */
     public function updateProduct(Request $request, Product $product): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'category_id' => ['required', 'exists:categories,id'],
-            'tagline' => ['nullable', 'string', 'max:255'],
-            'short_description' => ['required', 'string'],
-            'description' => ['nullable', 'string'],
-            'volume_size' => ['nullable', 'string', 'max:100'],
-            'moq' => ['nullable', 'string', 'max:100'],
-            'key_ingredients' => ['nullable', 'string', 'max:500'],
-            'benefits' => ['nullable', 'string', 'max:500'],
-            'image_url' => ['nullable', 'string', 'max:500'],
-            'status' => ['required', 'string', 'max:50'],
-            'is_ayurvedic' => ['nullable', 'boolean'],
-            'b2b_available' => ['nullable', 'boolean'],
-            'is_featured' => ['nullable', 'boolean'],
-        ]);
+        $validated = $this->validateProductPayload($request);
 
         if ($product->name !== $validated['name']) {
-            $slug = \Illuminate\Support\Str::slug($validated['name']);
+            $slug = Str::slug($validated['name']);
             $originalSlug = $slug;
             $counter = 1;
             while (Product::where('slug', $slug)->where('id', '!=', $product->id)->exists()) {
@@ -235,7 +208,8 @@ class InquiryAdminController extends Controller
         $validated['is_ayurvedic'] = $request->boolean('is_ayurvedic');
         $validated['b2b_available'] = $request->boolean('b2b_available');
         $validated['is_featured'] = $request->boolean('is_featured');
-        $validated['image_url'] = !empty($validated['image_url']) ? $validated['image_url'] : ($product->image_url ?: '/images/hero-box.png');
+        $validated['image_url'] = $this->resolveProductImage($request, $validated['name'], $validated['image_url'] ?? null, $product);
+        unset($validated['image']);
 
         $product->update($validated);
 
@@ -248,8 +222,80 @@ class InquiryAdminController extends Controller
     public function destroyProduct(Product $product): RedirectResponse
     {
         $name = $product->name;
+        $this->deleteUploadedProductImage($product->image_url);
         $product->delete();
 
         return redirect()->route('admin.products')->with('status_updated', "Formulation '{$name}' removed from catalog.");
+    }
+
+    /**
+     * Validate product creation or update request fields.
+     *
+     * @return array<string, mixed>
+     */
+    private function validateProductPayload(Request $request): array
+    {
+        return $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'category_id' => ['required', 'exists:categories,id'],
+            'tagline' => ['nullable', 'string', 'max:255'],
+            'short_description' => ['required', 'string'],
+            'description' => ['nullable', 'string'],
+            'volume_size' => ['nullable', 'string', 'max:100'],
+            'moq' => ['nullable', 'string', 'max:100'],
+            'key_ingredients' => ['nullable', 'string', 'max:500'],
+            'benefits' => ['nullable', 'string', 'max:500'],
+            'image_url' => ['nullable', 'string', 'max:500'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'status' => ['required', 'string', 'max:50'],
+            'is_ayurvedic' => ['nullable', 'boolean'],
+            'b2b_available' => ['nullable', 'boolean'],
+            'is_featured' => ['nullable', 'boolean'],
+        ]);
+    }
+
+    /**
+     * Persist an uploaded product image or fall back to preset/existing asset path.
+     */
+    private function resolveProductImage(Request $request, string $productName, ?string $submittedUrl, ?Product $existingProduct = null): string
+    {
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $directory = public_path('images/products');
+            File::ensureDirectoryExists($directory);
+
+            $extension = strtolower($file->getClientOriginalExtension() ?: 'png');
+            $filename = Str::slug($productName) . '-' . now()->format('YmdHis') . '-' . Str::lower(Str::random(6)) . '.' . $extension;
+            $file->move($directory, $filename);
+
+            if ($existingProduct !== null) {
+                $this->deleteUploadedProductImage($existingProduct->image_url);
+            }
+
+            return '/images/products/' . $filename;
+        }
+
+        if (!empty($submittedUrl)) {
+            return $submittedUrl;
+        }
+
+        return $existingProduct?->image_url ?: '/images/smeca-soap-blue-box.png';
+    }
+
+    /**
+     * Delete a previously uploaded custom product image if it resides in public/images/products.
+     */
+    private function deleteUploadedProductImage(?string $imageUrl): void
+    {
+        if (empty($imageUrl) || !str_starts_with($imageUrl, '/images/products/')) {
+            return;
+        }
+
+        $relativePath = ltrim($imageUrl, '/');
+        $fullPath = public_path($relativePath);
+
+        if (File::exists($fullPath)) {
+            File::delete($fullPath);
+        }
     }
 }

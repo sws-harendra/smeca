@@ -69,13 +69,13 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-full flex flex-col {{ request()->routeIs('home') ? 'bg-[#c0caa7]' : 'bg-white' }} text-[#203a31] overflow-x-hidden">
+<body class="min-h-full flex flex-col {{ request()->routeIs('home') ? 'bg-[#c0caa7]' : 'bg-white' }} text-[#203a31] overflow-x-clip">
 
     <!-- Scroll Progress Indicator (GSAP ScrollTrigger) -->
     <div id="scroll-progress"></div>
 
-    <!-- Integrated Sage Navigation Bar (Exact Match to User Reference Image) -->
-    <header class="w-full {{ request()->routeIs('home') ? 'bg-[#c0caa7]' : 'bg-white border-b border-stone-200 shadow-2xs' }} z-40 transition-all duration-300">
+    <!-- Sticky Warm Ivory Navigation Bar -->
+    <header class="sticky top-0 w-full bg-[#fbfcf8]/95 backdrop-blur-md border-b border-[#203a31]/12 shadow-xs z-40 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
             <div class="flex items-center justify-between h-20 sm:h-24">
                 
@@ -114,10 +114,10 @@
                     </a>
                 </nav>
 
-                <!-- Right Action Button (Matching 'Order Shine Box Now') -->
+                <!-- Right Action Button -->
                 <div class="hidden sm:flex items-center gap-4">
                     <button onclick="openEnquiryModal('SMECA Curated Skincare Box', null, 'product')" 
-                            class="shine-effect bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-[12.5px] font-medium px-6 py-2.5 rounded-xs tracking-wide shadow-xs transition duration-200 cursor-pointer">
+                            class="shine-effect bg-[#203a31] hover:bg-[#142620] text-white text-xs sm:text-[12.5px] font-medium px-6 py-2.5 rounded-xs tracking-wide shadow-xs transition duration-200 cursor-pointer">
                         Order SMECA Box Now
                     </button>
                 </div>
@@ -134,7 +134,7 @@
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobileMenu" class="hidden md:hidden {{ request()->routeIs('home') ? 'bg-[#c0caa7]' : 'bg-white' }} border-t border-stone-200 px-6 pt-3 pb-6 space-y-3">
+        <div id="mobileMenu" class="hidden md:hidden bg-[#fbfcf8] border-t border-stone-200 px-6 pt-3 pb-6 space-y-3">
             <a href="{{ route('home') }}" class="block py-2 text-sm font-medium text-[#203a31]">
                 Home
             </a>
@@ -164,7 +164,7 @@
             </a>
             <div class="pt-2">
                 <button onclick="openEnquiryModal('SMECA Curated Skincare Box', null, 'product')" 
-                        class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-3 rounded-xs text-center shadow-xs cursor-pointer">
+                        class="w-full bg-[#203a31] hover:bg-[#142620] text-white text-xs font-semibold py-3 rounded-xs text-center shadow-xs cursor-pointer">
                     Order SMECA Box Now
                 </button>
             </div>
@@ -270,7 +270,7 @@
                     <button type="button" onclick="closeEnquiryModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
                         Cancel
                     </button>
-                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs sm:text-sm px-6 py-2.5 rounded-xs shadow-xs transition cursor-pointer">
+                    <button type="submit" class="bg-[#203a31] hover:bg-[#142620] text-white font-medium text-xs sm:text-sm px-6 py-2.5 rounded-xs shadow-xs transition cursor-pointer">
                         Submit Order / Inquiry
                     </button>
                 </div>

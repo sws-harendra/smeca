@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\HeroSlide;
 use App\Models\Product;
 use Illuminate\Contracts\View\View;
 
@@ -23,6 +24,16 @@ class HomeController extends Controller
             ->get();
 
         $allProducts = Product::select('id', 'name', 'category_id')->orderBy('name')->get();
+
+        $heroSlides = HeroSlide::query()->active()->get();
+        if ($heroSlides->isEmpty()) {
+            $heroSlides = collect([
+                (object) [
+                    'title' => 'SMECA Herbal Bathing Soap',
+                    'image_url' => '/images/smeca-soap-blue-box.png',
+                ],
+            ]);
+        }
 
         $directors = [
             [
@@ -51,6 +62,6 @@ class HomeController extends Controller
             ],
         ];
 
-        return view('pages.home', compact('categories', 'featuredProducts', 'allProducts', 'directors'));
+        return view('pages.home', compact('categories', 'featuredProducts', 'allProducts', 'directors', 'heroSlides'));
     }
 }

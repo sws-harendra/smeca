@@ -36,7 +36,7 @@
                 <!-- Action Button -->
                 <div class="pt-2">
                     <button onclick="openEnquiryModal('SMECA Curated Skincare Box', null, 'product')" 
-                            class="shine-effect bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium px-8 py-3.5 rounded-xs tracking-wide shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer">
+                            class="shine-effect bg-[#203a31] hover:bg-[#142620] text-white text-xs sm:text-sm font-medium px-8 py-3.5 rounded-xs tracking-wide shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer">
                         Order SMECA Box Now &rarr;
                     </button>
                 </div>
@@ -67,14 +67,47 @@
 
             </div>
 
-            <!-- Right Column: Photorealistic Studio 3D Packaging Box Presentation -->
-            <div class="lg:col-span-7 relative flex items-center justify-center lg:justify-end py-4 lg:py-0">
-                <div class="relative w-full max-w-[580px] xl:max-w-[650px] flex items-center justify-center cursor-pointer group"
-                     onclick="openEnquiryModal('SMECA Curated Skincare Box', null, 'product')">
+            <!-- Right Column: Dynamic Admin-Managed Auto-Sliding Hero Showcase -->
+            <div class="lg:col-span-7 relative flex flex-col items-center justify-center lg:items-end py-4 lg:py-0">
+                <div id="heroSliderWrapper"
+                     class="relative w-full max-w-[460px] xl:max-w-[520px] flex flex-col items-center">
                     
-                    <img src="{{ asset('images/smeca-seamless-box.png') }}" 
-                         alt="SMECA Box for Beautiful Skin - Organic Cosmetics & Ayurvedic Formulations" 
-                         class="w-full h-auto object-contain select-none transform group-hover:scale-[1.015] transition-transform duration-500">
+                    <div id="heroSliderContainer"
+                         class="relative w-full h-[380px] sm:h-[460px] xl:h-[520px] flex items-center justify-center overflow-visible">
+                        @foreach($heroSlides as $index => $slide)
+                            <div class="hero-slide absolute inset-0 flex items-center justify-center cursor-pointer transition-all duration-700 ease-out {{ $index === 0 ? 'opacity-100 translate-x-0 scale-100 z-10' : 'opacity-0 translate-x-8 scale-95 z-0 pointer-events-none' }}"
+                                 data-slide-index="{{ $index }}"
+                                 onclick="openEnquiryModal('{{ addslashes($slide->title ?: 'SMECA Curated Skincare Box') }}', null, 'product')">
+                                <img src="{{ asset(ltrim($slide->image_url, '/')) }}"
+                                     alt="{{ $slide->title ?: 'SMECA Herbal Bathing Soap' }}"
+                                     class="max-h-[360px] sm:max-h-[450px] xl:max-h-[510px] w-auto mx-auto object-contain select-none drop-shadow-[0_24px_34px_rgba(32,58,49,0.28)]">
+                            </div>
+                        @endforeach
+                    </div>
+
+                    @if($heroSlides->count() > 1)
+                        <div class="mt-4 flex items-center justify-center gap-3 z-20">
+                            <button type="button" id="heroPrevBtn" aria-label="Previous slide"
+                                    class="w-8 h-8 rounded-full border border-[#203a31]/25 bg-white/40 hover:bg-[#203a31] hover:text-white text-[#203a31] flex items-center justify-center transition cursor-pointer backdrop-blur-xs">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+
+                            <div class="flex items-center gap-2" id="heroSliderDots">
+                                @foreach($heroSlides as $index => $slide)
+                                    <button type="button"
+                                            data-dot-index="{{ $index }}"
+                                            aria-label="Go to slide {{ $index + 1 }}"
+                                            class="hero-dot h-2 rounded-full transition-all duration-300 cursor-pointer {{ $index === 0 ? 'w-6 bg-[#203a31]' : 'w-2 bg-[#203a31]/30 hover:bg-[#203a31]/60' }}">
+                                    </button>
+                                @endforeach
+                            </div>
+
+                            <button type="button" id="heroNextBtn" aria-label="Next slide"
+                                    class="w-8 h-8 rounded-full border border-[#203a31]/25 bg-white/40 hover:bg-[#203a31] hover:text-white text-[#203a31] flex items-center justify-center transition cursor-pointer backdrop-blur-xs">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    @endif
 
                 </div>
             </div>
@@ -207,9 +240,9 @@
             @foreach($featuredProducts as $product)
                 <div class="bg-white rounded-xs border border-stone-200 overflow-hidden shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col group">
                     
-                    <div class="relative h-64 overflow-hidden bg-stone-100">
+                    <div class="relative h-64 overflow-hidden bg-gradient-to-b from-[#f6f8f3] to-[#eef2e6] p-3">
                         <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                             class="w-full h-full object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-500">
                         
                         <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                             <span class="bg-[#263e32]/95 text-white text-[11px] font-medium px-2.5 py-0.5 rounded-xs">
@@ -252,7 +285,7 @@
                                 Specifications
                             </a>
                             <button onclick="openEnquiryModal('{{ addslashes($product->name) }}', {{ $product->id }}, 'product')"
-                                    class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-4 py-2 rounded-xs transition flex items-center gap-1.5 shadow-xs cursor-pointer">
+                                    class="bg-[#203a31] hover:bg-[#142620] text-white text-xs font-medium px-4 py-2 rounded-xs transition flex items-center gap-1.5 shadow-xs cursor-pointer">
                                 <span>Enquire Now</span>
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                             </button>
@@ -590,7 +623,7 @@
             </div>
             <div class="shrink-0 flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
                 <button onclick="openEnquiryModal('General Business Requirement', null, 'b2b_oem')"
-                        class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium px-7 py-3.5 rounded-xs tracking-wide shadow-xs transition cursor-pointer">
+                        class="bg-[#203a31] hover:bg-[#142620] text-white text-xs sm:text-sm font-medium px-7 py-3.5 rounded-xs tracking-wide shadow-xs transition cursor-pointer">
                     Submit Product Enquiry &rarr;
                 </button>
                 <a href="{{ route('contact.index') }}" 

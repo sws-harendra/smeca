@@ -24,9 +24,9 @@
             
             <!-- Left Column: Product Imagery -->
             <div class="lg:col-span-5 space-y-4">
-                <div class="rounded-3xl overflow-hidden border border-stone-200 shadow-md bg-stone-50 relative group">
+                <div class="rounded-3xl overflow-hidden border border-stone-200 shadow-md bg-gradient-to-b from-[#f6f8f3] to-[#eef2e6] p-5 relative group">
                     <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
-                         class="w-full h-96 sm:h-[480px] object-cover group-hover:scale-105 transition-transform duration-500">
+                         class="w-full h-96 sm:h-[480px] object-contain drop-shadow-lg group-hover:scale-105 transition-transform duration-500">
                     
                     @if($product->is_ayurvedic)
                         <div class="absolute top-4 left-4 bg-[#243c30] text-[#c0caa7] text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-md">
@@ -106,7 +106,7 @@
                         <div class="text-xs text-slate-600 mt-0.5">Order retail batches, request a physical sample, or discuss OEM contract packaging.</div>
                     </div>
                     <button onclick="openEnquiryModal('{{ addslashes($product->name) }}', {{ $product->id }}, 'product')"
-                            class="shrink-0 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs sm:text-sm px-6 py-3 rounded-xl transition shadow-xs flex items-center gap-2 cursor-pointer">
+                            class="shrink-0 bg-[#203a31] hover:bg-[#142620] text-white font-medium text-xs sm:text-sm px-6 py-3 rounded-xl transition shadow-xs flex items-center gap-2 cursor-pointer">
                         <span>Enquire About This Product</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </button>
@@ -128,7 +128,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
             @foreach($relatedProducts as $related)
                 <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs hover:shadow-md transition">
-                    <img src="{{ $related->image_url }}" alt="{{ $related->name }}" class="h-44 w-full object-cover rounded-xl mb-4">
+                    <img src="{{ $related->image_url }}" alt="{{ $related->name }}" class="h-44 w-full object-contain bg-gradient-to-b from-[#f6f8f3] to-[#eef2e6] p-3 drop-shadow-sm rounded-xl mb-4">
                     <h4 class="font-bold text-sm text-emerald-950 font-serif-display">
                         <a href="{{ route('products.show', $related->slug) }}" class="hover:underline">{{ $related->name }}</a>
                     </h4>

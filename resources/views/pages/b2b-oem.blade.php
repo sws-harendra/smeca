@@ -162,7 +162,7 @@
                 </div>
 
                 <div class="text-center pt-2">
-                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-8 py-3.5 rounded-xl shadow-xs transition w-full sm:w-auto cursor-pointer">
+                    <button type="submit" class="bg-[#203a31] hover:bg-[#142620] text-white font-medium text-sm px-8 py-3.5 rounded-xl shadow-xs transition w-full sm:w-auto cursor-pointer">
                         Submit OEM Manufacturing Inquiry
                     </button>
                     <p class="text-[11px] text-slate-500 mt-2">

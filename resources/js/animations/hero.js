@@ -70,10 +70,87 @@ export function initHeroAnimation() {
     }
 
     // =========================================================================
-    // 3D Packaging Box Experience (Levitation + Interactive 3D Perspective Tilt)
+    // 3D Packaging Box Experience (Auto-Slider + Levitation + Interactive Tilt)
     // =========================================================================
-    const boxContainer = heroSection.querySelector('img[src*="smeca-seamless-box.png"]')?.parentElement;
-    const boxImg = heroSection.querySelector('img[src*="smeca-seamless-box.png"]');
+    const boxContainer = document.getElementById('heroSliderWrapper') || heroSection.querySelector('img[src*="smeca-soap-"]')?.parentElement;
+    const boxImg = document.getElementById('heroSliderContainer') || heroSection.querySelector('img[src*="smeca-soap-"]');
+
+    // Auto-sliding carousel controller for admin-managed hero slides
+    const sliderWrapper = document.getElementById('heroSliderWrapper');
+    const slides = sliderWrapper ? Array.from(sliderWrapper.querySelectorAll('.hero-slide')) : [];
+    const dots = sliderWrapper ? Array.from(sliderWrapper.querySelectorAll('.hero-dot')) : [];
+    const prevBtn = document.getElementById('heroPrevBtn');
+    const nextBtn = document.getElementById('heroNextBtn');
+
+    if (slides.length > 1) {
+        let activeIdx = 0;
+        let autoTimer = null;
+
+        const goToSlide = (targetIdx) => {
+            const nextIdx = (targetIdx + slides.length) % slides.length;
+            if (nextIdx === activeIdx) return;
+
+            slides.forEach((slide, idx) => {
+                if (idx === nextIdx) {
+                    slide.classList.remove('opacity-0', 'translate-x-8', 'scale-95', 'z-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100', 'translate-x-0', 'scale-100', 'z-10');
+                } else {
+                    slide.classList.remove('opacity-100', 'translate-x-0', 'scale-100', 'z-10');
+                    slide.classList.add('opacity-0', 'translate-x-8', 'scale-95', 'z-0', 'pointer-events-none');
+                }
+            });
+
+            dots.forEach((dot, idx) => {
+                if (idx === nextIdx) {
+                    dot.classList.remove('w-2', 'bg-[#203a31]/30', 'hover:bg-[#203a31]/60');
+                    dot.classList.add('w-6', 'bg-[#203a31]');
+                } else {
+                    dot.classList.remove('w-6', 'bg-[#203a31]');
+                    dot.classList.add('w-2', 'bg-[#203a31]/30', 'hover:bg-[#203a31]/60');
+                }
+            });
+
+            activeIdx = nextIdx;
+        };
+
+        const startAuto = () => {
+            stopAuto();
+            autoTimer = window.setInterval(() => goToSlide(activeIdx + 1), 3500);
+        };
+
+        const stopAuto = () => {
+            if (autoTimer !== null) {
+                window.clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        };
+
+        prevBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goToSlide(activeIdx - 1);
+            startAuto();
+        });
+
+        nextBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goToSlide(activeIdx + 1);
+            startAuto();
+        });
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idx = Number(dot.dataset.dotIndex || 0);
+                goToSlide(idx);
+                startAuto();
+            });
+        });
+
+        sliderWrapper.addEventListener('mouseenter', stopAuto);
+        sliderWrapper.addEventListener('mouseleave', startAuto);
+
+        startAuto();
+    }
 
     if (boxContainer && boxImg) {
         // Initial entrance
